@@ -31,7 +31,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="contact">
+    <section id="contact" className="sec contact">
       <div className="wrap">
         <SplitHeading text="Let's build something" em="great." />
         <a className="big-mail" ref={addr} href={`mailto:${EMAIL}`} data-rv>{EMAIL}</a>

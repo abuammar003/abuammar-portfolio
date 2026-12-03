@@ -14,7 +14,7 @@ export default function About() {
         <div className="stats">
           {stats.map((s) => (
             <div key={s.label}>
-              <strong>{s.suffix ? <><Counter n={s.n} inline />{s.suffix}</> : <span className="cn"><Counter n={s.n} dec={s.dec} inline /></span>}</strong>
+              <strong><Counter n={s.n} dec={s.dec} inline />{s.suffix}</strong>
               <span>{s.label}</span>
             </div>
           ))}

@@ -1,4 +1,5 @@
-.work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px}
+.work-head{display:flex;flex-direction:column;align-items:flex-start;gap:24px;margin-bottom:56px}
+.work-head .h2{width: 100%;}
 .stack{display:block}
 .pcard{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px + var(--i)*16px);margin-bottom:28px;display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:center;padding:34px;border:1px solid var(--line);border-radius:32px;background:var(--bg-2);transform-origin:50% 0;will-change:transform}
 .meta .cat{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--accent);color:var(--on-accent);font:600 13px var(--f-body)}
