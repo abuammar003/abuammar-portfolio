@@ -1,5 +1,1 @@
-
-html {
-    scroll-behavior: smooth;
-}
-
+/* Global layout lives in index.css; each component has its own CSS file. */

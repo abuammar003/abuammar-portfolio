@@ -1,144 +1,57 @@
-import React, { useState } from 'react';
-import "./Contact.css";
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import { IoCall, IoLocationSharp  } from "react-icons/io5";
-import { MdEmail } from "react-icons/md";
-import { FaGithub, FaLinkedinIn, FaTwitter, FaInstagram } from "react-icons/fa";
+import { useRef, useState } from 'react'
+import resume from '../../assets/Abu_Ammar_Akber_Shah_Resume.pdf'
+import { EMAIL, socials } from '../../data/site'
+import Icon from '../Icon'
+import SplitHeading from '../Reveal/SplitHeading'
+import Footer from '../Footer/Footer'
+import './Contact.css'
 
-const Contact = () => {
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [subject, setSubject] = useState("");
-    const [message, setMessage] = useState("");
+export default function Contact() {
+  const [msg, setMsg] = useState('')
+  const addr = useRef(null)
+  const timer = useRef(null)
 
-    function handleClick() {
- 
-        if(!name || !email || !subject || !message) {
-            toast.error("All fields are Required!");
-            return
-        } 
-            toast.success("Thanks for Contact!");
-            setName("");
-            setEmail("");
-            setSubject("");
-            setMessage("");
-       
+  const say = (m) => {
+    setMsg(m)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setMsg(''), 2200)
+  }
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      say('Email copied')
+    } catch {
+      const r = document.createRange()
+      r.selectNodeContents(addr.current)
+      const s = window.getSelection()
+      s.removeAllRanges(); s.addRange(r)
+      say('Email selected. Copy it from your keyboard.')
     }
-
-    function handleChange(e) {
-        const {name, value} = e.target;
-
-        if(name === "name"){
-            setName(value);
-        } 
-        else if (name === "email") {
-            setEmail(value);
-        } 
-        else if (name === "subject") {
-            setSubject(value)
-        } 
-        else if (name === "message") {
-            setMessage(value)
-        }
-    }
+  }
 
   return (
-    <div className='contact' id='contact'>
-
-        <div className='cont_heading'>
-            <h1>Get In Touch</h1>
-            <p>I am excited to start my professional journey. Let's connect and explore opportunities together!</p>
+    <section id="contact" className="contact">
+      <div className="wrap">
+        <SplitHeading text="Let's build something" em="great." />
+        <a className="big-mail" ref={addr} href={`mailto:${EMAIL}`} data-rv>{EMAIL}</a>
+        <div className="c-row" data-rv>
+          <button className="btn solid" type="button" onClick={copy} data-magnet><Icon name="copy" />Copy email</button>
+          <a className="btn" href={resume} download="Abu_Ammar_Akber_Shah_Resume.pdf" data-magnet>Download CV</a>
+          <span className={`toast${msg ? ' on' : ''}`} role="status">{msg}</span>
         </div>
-
-        <div className="cont_container">
-
-        <div className="cont_form">
-            <h2>Send me a message</h2>
-            <div className="input">
-                <h5>Name</h5>
-                <input type='text' name='name' value={name} placeholder='Your Full Name' 
-                       onChange={handleChange}/>
-            </div>
-            <div className="input">
-                <h5>Email</h5>
-                <input type='text' name='email' value={email} placeholder='Your Email' 
-                       onChange={handleChange}/>
-            </div>
-             <div className="input">
-                <h5>Subject</h5>
-                <input type='text' name='subject' value={subject} placeholder='Subject'
-                       onChange={handleChange}/>
-            </div>
-             <div className="input">
-                <h5>Message</h5>
-                <textarea type='text' name='message' value={message} placeholder='Enter a Message...' 
-                          className='msg' onChange={handleChange}/>
-            </div>
-            <button className='contform_Btn' onClick={handleClick}>Send a Message</button>
+        <div className="info" data-rv>
+          <div><small>Phone</small><span>+91 8180951252</span></div>
+          <div><small>Location</small><span>Maharashtra, India</span></div>
+          <div><small>Availability</small><span>Freelance and full-time</span></div>
         </div>
-
-        <div className="cont_information">
-
-            <div className="cont_info">
-                <h2>Contact  Information</h2>
-                <div className="info_Boxes">
-                    <div className="info_Box">
-                        <span className='icon'> <IoCall className='code_icon'/> </span>
-                        <div className="box_text">
-                            <h3>Phone</h3>
-                            <p>+91 8180951252</p>
-                        </div>
-                    </div>
-
-                     <div className="info_Box">
-                            <span className='icon'> <MdEmail className='code_icon'/> </span>
-                            <div className="box_text">
-                            <h3>Email</h3>
-                            <p>ammarshah1252@gmail.com</p>
-                        </div>
-                     </div>
-
-                    <div className="info_Box">
-                        <span className='icon'> <IoLocationSharp  className='code_icon'/> </span>
-                        <div className="box_text">
-                            <h3>Location</h3>
-                            <p>Open for OnSite/Remote Opportunities</p>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-            <div className="cont_links">
-                <h2>Follow Me</h2>
-                <div className="link_Btns">
-                    <div className="link_Btn">
-                        <a href="https://github.com/abuammar003">
-                            <button> <FaGithub className='icon' /> Github </button>
-                        </a>
-                        <a href="https://www.linkedin.com/in/abu-ammar-252448284/">
-                            <button> <FaLinkedinIn className='icon' /> LinkedIn</button>
-                        </a>
-                    </div>
-                    <div className="link_Btn">
-                        <a href='https://x.com/Ammarshah1252'>
-                        <button> <FaTwitter className='icon' /> Twitter</button>
-                        </a>
-                        <a href='https://www.instagram.com/abuammar_03/'>
-                        <button> <FaInstagram className='icon' /> Instagram</button>
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-
-        </div>
-
-    </div>
+        <ul className="soc" data-rv>
+          {socials.map((s) => (
+            <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer"><Icon name={s.icon} fill={s.fill} />{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <Footer />
+    </section>
   )
 }
-
-export default Contact

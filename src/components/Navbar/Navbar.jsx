@@ -1,43 +1,33 @@
-import React, { useState } from 'react';
-import "./Navbar.css";
-import { Link } from 'react-router-dom';
-import { IoMenu } from "react-icons/io5";
-import { RxCross2 } from "react-icons/rx"; 
+import { useEffect, useState } from 'react'
+import { navLinks } from '../../data/site'
+import './Navbar.css'
 
-const Navbar = () => {
-    const [showNav, setShowNav] = useState(false);
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
 
-    function toggleMenu() {
-      setShowNav((prev) => !prev);
-      return;
-    }
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [open])
 
   return (
-    <div className="nav">
-    <div className='nav_main'>
-        <h1>Abu Ammar</h1>
-
-        <div className={`nav_links ${showNav ? "show" : ""}`} onClick={() => {setShowNav(false)}}> 
-            <ul>
-                <li><a href="#home" className='link'> Home </a></li>
-                <li><a href="#skill" className='link'> Skills </a></li>
-                <li><a href="#projects" className='link'> Projects </a></li>
-                <li><a href="#about" className='link'> About </a></li>
-                <li><a href="#contact" className='link'> Contact </a></li>
-{/* 
-                <li><Link to="/" className='link'> Home </Link></li>
-                <li><Link to="/Skills" className='link'> Skills </Link></li>
-                <li><Link to="/Projects" className='link'> Projects </Link></li>
-                <li><Link to="/About" className='link'> About </Link></li>
-                <li><Link to="/Contact" className='link'> Contact </Link></li> */}
-            </ul>
-          </div>
-
-            <button className='menuIcon' onClick={toggleMenu}>{ showNav ? <RxCross2 /> : <IoMenu /> }</button>
-            
-    </div>
-    </div>
+    <>
+      <header className="nav" id="nav">
+        <div className="wrap">
+          <a className="brand" href="#home"><i>AA</i>Abu Ammar</a>
+          <nav className="links" aria-label="Main">
+            {navLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+          </nav>
+          <a className="btn solid sm" href="#contact" data-magnet>Hire me</a>
+          <button className="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+            <span></span>
+          </button>
+        </div>
+      </header>
+      <div className={`menu${open ? ' open' : ''}`} id="menu">
+        {navLinks.map((l) => <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
+        <a href="#contact" onClick={() => setOpen(false)}>Hire me</a>
+      </div>
+    </>
   )
 }
-
-export default Navbar;

@@ -1,47 +1,36 @@
-import React from 'react';
-import './App.css';
-import Home from './components/Home/Home';
-import Navbar from './components/Navbar/Navbar';
-import Skills from './components/Skills/Skills';
-import Projects from './components/Projects/Projects';
-import About from './components/About/About';
-import Contact from './components/Contact/Contact';
-import { ToastContainer } from 'react-toastify';
-import Footer from './components/Footer/Footer';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { useRef } from 'react'
+import { IconSprite } from './components/Icon'
+import Effects from './components/Effects/Effects'
+import Navbar from './components/Navbar/Navbar'
+import Home from './components/Home/Home'
+import Freelance from './components/Freelance/Freelance'
+import FreelanceProjects from './components/FreelanceProjects/FreelanceProjects'
+import Projects from './components/Projects/Projects'
+import Experience from './components/Experience/Experience'
+import Skills from './components/Skills/Skills'
+import About from './components/About/About'
+import Contact from './components/Contact/Contact'
+import useSiteMotion from './hooks/useSiteMotion'
+import './App.css'
 
-function App() {
-
+export default function App() {
+  const root = useRef(null)
+  useSiteMotion(root)
   return (
-    <>
-      <div>
-          <Navbar />  
-
-               
-            < Home />
-            < Skills />
-          < Projects />
-          <About />
-
-            <ToastContainer position='top-center' autoClose={3000} />
-            < Contact /> 
-   
-          
-          {/* <BrowserRouter > */}
-          {/* <Routes>
-            <Route path='/' element={<Home />} />
-            <Route path='/Skills' element={<Skills />} />
-            <Route path='/Projects' element={<Projects />} />
-            <Route path='/About' element={<About />} />
-
-            <Route path='/Contact' element={<Contact />} />
-          </Routes> */}
-          {/* </BrowserRouter> */}
-          
-             <Footer />
-       </div>
-    </>
+    <div ref={root}>
+      <IconSprite />
+      <Effects /> 
+      <Navbar />
+      <main>
+        <Home />
+        <Freelance />
+        <FreelanceProjects />
+        <Projects />
+        <Experience />
+        <Skills />
+        <About />
+        <Contact />
+      </main>
+    </div>
   )
 }
-
-export default App
